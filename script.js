@@ -203,6 +203,50 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    function initLogoShapeMasks() {
+        document.querySelectorAll('.tool-icon img').forEach(image => {
+            function classifyImageShape() {
+                if (!image.naturalWidth || !image.naturalHeight) {
+                    image.classList.add('rounded-mask');
+                    return;
+                }
+
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = image.naturalWidth;
+                    canvas.height = image.naturalHeight;
+                    const context = canvas.getContext('2d', { willReadFrequently: true });
+                    if (!context) {
+                        image.classList.add('rounded-mask');
+                        return;
+                    }
+
+                    context.drawImage(image, 0, 0);
+                    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+                    let hasTransparentPixels = false;
+                    for (let index = 3; index < pixels.length; index += 4) {
+                        if (pixels[index] < 250) {
+                            hasTransparentPixels = true;
+                            break;
+                        }
+                    }
+
+                    image.classList.toggle('rounded-mask', !hasTransparentPixels);
+                } catch (error) {
+                    // If the image cannot be inspected, use the safe rounded treatment.
+                    image.classList.add('rounded-mask');
+                }
+            }
+
+            if (image.complete) {
+                classifyImageShape();
+            } else {
+                image.addEventListener('load', classifyImageShape, { once: true });
+                image.addEventListener('error', classifyImageShape, { once: true });
+            }
+        });
+    }
+
     function initCategoryFilter() {
         const categoryButtons = document.querySelectorAll('.category-btn');
         const cards = document.querySelectorAll('.tool-card');
@@ -312,32 +356,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
     initCategoryFilter();
     initMobileCategoryPanel();
+    initLogoShapeMasks();
     
     // 卡片悬停效果
     const cards = document.querySelectorAll('.glass-card');
     
     cards.forEach(card => {
         card.addEventListener('mouseenter', function() {
-            const icon = this.querySelector('.tool-icon');
+            const icon = this.querySelector('.tool-icon img');
             if (icon) {
-                icon.style.transform = 'scale(1.1) rotate(5deg)';
-                icon.style.boxShadow = '0 0 20px var(--accent-glow)';
+                icon.style.transform = 'scale(1.06) rotate(2deg)';
+                icon.style.filter = 'drop-shadow(0 12px 22px rgba(0, 0, 0, 0.28))';
             }
             
             // 添加发光效果
             this.style.boxShadow = 
-                '0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px var(--accent-glow)';
+                '0 12px 40px rgba(0, 0, 0, 0.28)';
         });
         
         card.addEventListener('mouseleave', function() {
-            const icon = this.querySelector('.tool-icon');
+            const icon = this.querySelector('.tool-icon img');
             if (icon) {
                 icon.style.transform = 'scale(1) rotate(0deg)';
-                icon.style.boxShadow = 'none';
+                icon.style.filter = '';
             }
             
             // 恢复原始阴影
-            this.style.boxShadow = 'var(--glass-shadow)';
+            this.style.boxShadow = 'var(--card-shadow)';
         });
     });
 

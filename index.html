@@ -3,230 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171815">
     <title>机房ToolBox ｜ 源自 LumiDoc</title>
     <meta name="description" content="学校机房工具箱 - 收集了各种学校电脑对抗工具，拒绝被老师操控的一生。 ｜ 极域对抗 密码破解 广播反制 解除操控 文件传输 噢易解控">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation bar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <i class="fas fa-toolbox"></i>
-                <span class="brand-name">机房ToolBox</span>
+    <div class="site-shell">
+        <nav class="navbar" aria-label="主导航">
+            <div class="nav-container">
+                <a class="nav-brand" href="#top" aria-label="机房工具箱首页">
+                    <span class="brand-mark"><i class="fas fa-toolbox" aria-hidden="true"></i></span>
+                    <span class="brand-copy">
+                        <span class="brand-name">机房 ToolBox</span>
+                        <span class="brand-caption">LUMIDOC · SCHOOL LAB</span>
+                    </span>
+                </a>
+                <div class="nav-actions">
+                    <a class="nav-link" href="#toolsSection">全部工具 <span>↘</span></a>
+                    <a class="nav-link nav-link-secondary" href="https://github.com/lumicorn/SchoolComputerLab-WebToolBox" target="_blank" rel="noopener noreferrer">开源仓库 <span>↗</span></a>
+                    <span class="nav-divider" aria-hidden="true"></span>
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
-            <div class="nav-actions">
-                <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
-                    <i class="fas fa-moon"></i>
+        </nav>
+
+        <div class="container" id="top">
+            <header class="page-header">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A TOOLBOX FOR SCHOOL COMPUTER LABS</p>
+                    <h1 class="main-title">常用工具，<span class="title-accent">一处找到。</span></h1>
+                    <p class="subtitle">学校机房的瑞士军刀。按分类浏览桌面工具与在线服务，按需打开或下载。</p>
+                    <div class="hero-actions">
+                        <a class="hero-button" href="#toolsSection">浏览工具 <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                        <span class="hero-note"><i class="fas fa-bolt" aria-hidden="true"></i> 在线服务 · Windows 工具</span>
+                    </div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="hero-art-frame">
+                        <div class="hero-art-topline"><span><i class="fas fa-circle"></i> LAB TOOLBOX</span><span>READY / 01</span></div>
+                        <div class="hero-ticket hero-ticket-back">
+                            <div class="ticket-top"><span>WEB + WINDOWS</span><i class="fas fa-arrow-up-right-from-square"></i></div>
+                            <div class="ticket-lines"><i></i><i></i><i></i></div>
+                            <div class="ticket-bottom"><span>TOOLS FOR EVERYDAY</span><span>↗</span></div>
+                        </div>
+                        <div class="hero-ticket hero-ticket-front">
+                            <div class="ticket-top"><span><i class="fas fa-circle"></i> SCHOOL LAB</span><span class="ticket-status">OPEN</span></div>
+                            <div class="ticket-main-icon"><i class="fas fa-toolbox"></i></div>
+                            <p class="ticket-title">机房工具箱</p>
+                            <p class="ticket-subtitle">SMALL TOOLS, READY WHEN YOU ARE</p>
+                            <div class="ticket-rule"></div>
+                            <div class="ticket-bottom"><span>TOOLS AVAILABLE</span><strong>06</strong></div>
+                        </div>
+                        <span class="hero-art-index">LUMIDOC / 2026</span>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <button class="category-mobile-toggle" id="categoryMobileToggle" type="button" aria-label="打开分类" aria-controls="categorySidebar" aria-expanded="false">
+                    <i class="fas fa-sliders" aria-hidden="true"></i>
                 </button>
-            </div>
+                <div class="category-backdrop" id="categoryBackdrop" aria-hidden="true"></div>
+
+                <section class="tools-section" id="toolsSection" aria-labelledby="collectionTitle">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow section-eyebrow">THE COLLECTION</p>
+                            <div class="section-title-line">
+                                <h2 id="collectionTitle">工具目录</h2>
+                                <span class="count-badge" aria-label="当前工具数量"><span id="toolCount">11</span></span>
+                            </div>
+                        </div>
+                        <p class="section-note">按需取用 <span aria-hidden="true">·</span> 持续补充</p>
+                    </div>
+
+                    <div class="tools-layout">
+                        <aside class="category-sidebar" id="categorySidebar" aria-label="工具分类">
+                            <h3 class="category-title">分类</h3>
+                            <div class="category-list" id="categoryList">
+                                <button class="category-btn active" data-category="all" type="button" aria-label="全部应用"><i class="fas fa-layer-group" aria-hidden="true"></i><span>全部应用</span></button>
+                                <button class="category-btn" data-category="manage" type="button" aria-label="管理软件对抗"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>管理软件对抗</span></button>
+                                <button class="category-btn" data-category="webapp" type="button" aria-label="网站与应用"><i class="fas fa-globe" aria-hidden="true"></i><span>网站与应用</span></button>
+                                <button class="category-btn" data-category="huorong" type="button" aria-label="火绒小工具"><i class="fas fa-fire" aria-hidden="true"></i><span>火绒小工具</span></button>
+                            </div>
+                        </aside>
+
+                        <div class="tools-grid" id="toolsGrid">
+                            <article class="tool-card glass-card" data-category="manage">
+                                <div class="tool-visual visual-mythware">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> CLASSROOM TOOL</span>
+                                    <div class="tool-icon"><img src="assets/MythwareTool/MythwareToolAppicon.jpeg" alt="Mythware Tool 图标"></div>
+                                    <span class="visual-index">01 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">MythwareTool</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">极域工具包，支持多种控制极域以及学生机房管理助手的工具。StudentMain、Mythware、Jiyu</p>
+                                    <div class="nametag"><i class="fas fa-user" aria-hidden="true"></i><a href="https://github.com/BengbuGuards" target="_blank" rel="noopener noreferrer">BengbuGuards</a></div>
+                                    <div class="nametag"><i class="fas fa-link" aria-hidden="true"></i><a href="https://github.com/BengbuGuards/MythwareToolkit" target="_blank" rel="noopener noreferrer">GitHub 链接</a></div>
+                                    <div class="nametag"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>v1.2.4</span></div>
+                                    <div class="tool-tags"><span class="tag">获取极域密码</span><span class="tag">防止广播窗口强制全屏</span><span class="tag">强制关闭极域</span><span class="tag">解除各种限制</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="/assets/MythwareTool/MythwareToolkit.v1.2.4.x86.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="manage">
+                                <div class="tool-visual visual-jiyu">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> CLASSROOM TOOL</span>
+                                    <div class="tool-icon"><img src="assets/Jiyu-Trainer/Jiyu-Trainer.png" alt="Jiyu Trainer 图标"></div>
+                                    <span class="visual-index">02 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">Jiyu Trainer</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <div class="warning-box"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>该工具已停止维护，上次更新：2021 年</span></div>
+                                    <p class="tool-description">本软件研发目的就是为了对抗极域电子教室，如果您的学校机房使用极域电子教室来控制学生电脑的话，本软件很可能会帮到你。</p>
+                                    <div class="nametag"><i class="fas fa-user" aria-hidden="true"></i><a href="https://github.com/imengyu" target="_blank" rel="noopener noreferrer">imengyu</a></div>
+                                    <div class="nametag"><i class="fas fa-link" aria-hidden="true"></i><a href="https://github.com/imengyu/JiYuTrainer" target="_blank" rel="noopener noreferrer">GitHub 链接</a></div>
+                                    <div class="nametag"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>v2021.4</span></div>
+                                    <div class="tool-tags"><span class="tag">对其他电脑发送指令或信息</span><span class="tag">防止广播全屏</span><span class="tag">强制关闭极域</span><span class="tag">破解密码</span><span class="tag">反监视 防控制</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="/assets/Jiyu-Trainer/JiYuTrainer.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="webapp">
+                                <div class="tool-visual visual-airportal">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> FILE TRANSFER</span>
+                                    <div class="tool-icon"><img src="assets/Airportal.cn/airportal-icon.png" alt="Airportal 图标"></div>
+                                    <span class="visual-index">03 / WEB APP</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">Airportal 空投快传</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">空投快传是一个干净、不限速的文件传输分享工具。您可以使用它在任意设备、任意系统之间通过网络传输文件。基于简洁易用的设计，空投快传让传输文件成为高效丝滑的体验。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><a href="https://www.retiehe.com/" target="_blank" rel="noopener noreferrer">福州市热铁盒软件有限公司</a></div>
+                                    <div class="tool-tags"><span class="tag">传输文件</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="https://www.airportal.cn/">打开网页 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="webapp">
+                                <div class="tool-visual visual-geek">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> SYSTEM UTILITY</span>
+                                    <div class="tool-icon"><img src="assets/GeekUninstaller/GeekUninstaller.png" alt="Geek Uninstaller 图标"></div>
+                                    <span class="visual-index">04 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">Geek Uninstaller</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">Geek Uninstaller 是一个轻量级的卸载工具，能够彻底删除软件及其残留文件，可删除 360 等影响使用的软件。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><a href="https://geekuninstaller.com/" target="_blank" rel="noopener noreferrer">Geek Uninstaller</a></div>
+                                    <div class="tool-tags"><span class="tag">卸载工具</span><span class="tag">清理残留</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/GeekUninstaller/GeekUninstaller-1.5.3.170.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="webapp">
+                                <div class="tool-visual visual-everything">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> FILE SEARCH</span>
+                                    <div class="tool-icon"><img src="assets/Everything/Everything.webp" alt="Everything 图标"></div>
+                                    <span class="visual-index">05 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">Everything</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">Windows 上最强大的文件搜索工具。只需输入文件名，即可在一瞬间找到文件。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><a href="https://www.voidtools.com/" target="_blank" rel="noopener noreferrer">Voidtools</a></div>
+                                    <div class="tool-tags"><span class="tag">文件搜索</span><span class="tag">高效查找</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/Everything/Everything-1.4.1.1032.x64.zip">下载 .zip 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="manage">
+                                <div class="tool-visual visual-oseasy">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> CLASSROOM TOOL</span>
+                                    <div class="tool-icon"><img src="assets/OsEasy_Cloud_ToolBox/kndxhz.jpeg" alt="云噢易工具箱图标"></div>
+                                    <span class="visual-index">06 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">云噢易工具箱</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">OsEasy_Cloud_ToolBox，噢易云机房解控软件</p>
+                                    <div class="nametag"><i class="fas fa-user" aria-hidden="true"></i><a href="https://github.com/kndxhz" target="_blank" rel="noopener noreferrer">kndxhz</a></div>
+                                    <div class="nametag"><i class="fas fa-link" aria-hidden="true"></i><a href="https://github.com/kndxhz/OsEasy_Cloud_ToolBox" target="_blank" rel="noopener noreferrer">GitHub 链接</a></div>
+                                    <div class="nametag"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>v2.1.3.1</span></div>
+                                    <div class="tool-tags"><span class="tag">解除监控</span><span class="tag">网络限制</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/OsEasy_Cloud_ToolBox/OsEasy_Cloud_ToolBox.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="huorong">
+                                <div class="tool-visual visual-huorong-cleaner">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> SYSTEM CLEANUP</span>
+                                    <div class="tool-icon"><img class="huorong-logo" src="assets/Huorong/Huorong-Cleaner.png" alt="火绒垃圾清理图标"></div>
+                                    <span class="visual-index">07 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">火绒垃圾清理</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">火绒独立小工具，用于清理系统垃圾文件。文件版本：6.0.5.5。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><span>产品属性标注：北京火绒网络科技有限公司</span></div>
+                                    <div class="tool-tags"><span class="tag">系统清理</span><span class="tag">v6.0.5.5</span><span class="tag">未签名</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/Huorong/Huorong-Cleaner-6.0.5.5.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="huorong">
+                                <div class="tool-visual visual-huorong-startup">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> STARTUP MANAGER</span>
+                                    <div class="tool-icon"><img class="huorong-logo" src="assets/Huorong/Huorong-StartupManager.png" alt="火绒启动项管理图标"></div>
+                                    <span class="visual-index">08 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">火绒启动项管理</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">火绒独立小工具，用于管理 Windows 启动项。文件版本：6.0.5.5。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><span>产品属性标注：北京火绒网络科技有限公司</span></div>
+                                    <div class="tool-tags"><span class="tag">启动项管理</span><span class="tag">v6.0.5.5</span><span class="tag">未签名</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/Huorong/Huorong-StartupManager-6.0.5.5.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="huorong">
+                                <div class="tool-visual visual-huorong-shredder">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> FILE SHREDDER</span>
+                                    <div class="tool-icon"><img class="huorong-logo" src="assets/Huorong/Huorong-FileShredder.png" alt="火绒文件粉碎图标"></div>
+                                    <span class="visual-index">09 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">火绒文件粉碎</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">独立文件粉碎工具；文件属性描述还包含“解锁占用”。文件版本：6.0.5.5。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><span>产品属性标注：北京火绒网络科技有限公司</span></div>
+                                    <div class="tool-tags"><span class="tag">文件粉碎</span><span class="tag">解锁占用</span><span class="tag">未签名</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/Huorong/Huorong-FileShredder-6.0.5.5.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="huorong">
+                                <div class="tool-visual visual-huorong-context-new">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> CONTEXT MENU</span>
+                                    <div class="tool-icon"><img class="huorong-logo" src="assets/Huorong/Huorong-ContextMenu-6.0.5.5.png" alt="火绒右键管理 6.0.5.5 图标"></div>
+                                    <span class="visual-index">10 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">火绒右键管理</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">较新版本 6.0.5.5，文件约 2.30 MB。与 5.0.1.1 的产品描述相同；目前没有可核验的公开更新说明来确认具体功能变化。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><span>产品属性标注：北京火绒网络科技有限公司</span></div>
+                                    <div class="tool-tags"><span class="tag">较新版本</span><span class="tag">v6.0.5.5</span><span class="tag">未签名</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/Huorong/Huorong-ContextMenu-6.0.5.5.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+
+                            <article class="tool-card glass-card" data-category="huorong">
+                                <div class="tool-visual visual-huorong-context-old">
+                                    <span class="visual-label"><i class="fas fa-circle" aria-hidden="true"></i> CONTEXT MENU</span>
+                                    <div class="tool-icon"><img class="huorong-logo" src="assets/Huorong/Huorong-ContextMenu-5.0.1.1.png" alt="火绒右键管理 5.0.1.1 图标"></div>
+                                    <span class="visual-index">11 / WINDOWS</span>
+                                </div>
+                                <div class="tool-card-content">
+                                    <div class="tool-card-heading"><h3 class="tool-title">火绒右键管理</h3><span class="card-arrow" aria-hidden="true">↗</span></div>
+                                    <p class="tool-description">较早版本 5.0.1.1，文件约 1.80 MB。两版文件内容不同，但产品描述相同；具体功能或兼容性差异尚未核实。</p>
+                                    <div class="nametag"><i class="fa-regular fa-building" aria-hidden="true"></i><span>产品属性标注：北京火绒网络科技有限公司</span></div>
+                                    <div class="tool-tags"><span class="tag">旧版本</span><span class="tag">v5.0.1.1</span><span class="tag">未签名</span></div>
+                                    <div class="button-hover"><button class="button" type="button" data-url="assets/Huorong/Huorong-ContextMenu-5.0.1.1.exe">下载 .exe 文件 <span aria-hidden="true">↗</span></button></div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    <p class="tool-origin-note"><i class="fas fa-circle-info" aria-hidden="true"></i> 火绒小工具的文件属性标注北京火绒网络科技有限公司，但五个程序均未带 Authenticode 数字签名，无法仅凭文件属性验证发布者或文件完整性。</p>
+                    <p class="collection-signoff"><span></span> SMALL TOOLS, COLLECTED WITH CARE <span></span></p>
+                </section>
+            </main>
+
+            <footer>
+                <div class="footer-main">
+                    <div class="footer-brand"><span class="brand-name">机房 ToolBox</span><span>LumiDoc 的一部分</span></div>
+                    <div class="footer-meta"><p>© 2026-至今 LumiDoc</p><p>可用工具数由当前分类动态统计</p></div>
+                </div>
+                <div class="tool-count footer-count">共收录 11 项工具</div>
+                <div id="versionInfo"></div>
+                <div class="footer-links">
+                    <a href="https://space.bilibili.com/234052228" target="_blank" rel="noopener noreferrer">Bilibili 频道页面 <span>↗</span></a>
+                    <a href="https://doc.lumicornx.xyz/" target="_blank" rel="noopener noreferrer">LumiDoc <span>↗</span></a>
+                    <a href="https://github.com/lumicorn/SchoolComputerLab-WebToolBox" target="_blank" rel="noopener noreferrer">GitHub 链接 <span>↗</span></a>
+                    <a href="https://github.com/LumiCorn/SchoolComputerLab-WebToolBox/pulls" target="_blank" rel="noopener noreferrer">投稿工具 <span>↗</span></a>
+                </div>
+                <p class="footer-explanation">所有工具皆通过网络收集，LumiDoc 不接受任何广告位。如您发现任何问题或有建议，请随时联系我们。</p>
+            </footer>
         </div>
-    </nav>
-
-    <div class="container">
-        <!-- Header -->
-        <header class="page-header">
-            <h1 class="main-title">机房工具箱</h1>
-            <p class="subtitle">学校机房的瑞士军刀</p>
-        </header>
-
-        <main>
-            <button class="category-mobile-toggle" id="categoryMobileToggle" type="button" aria-label="打开分类" aria-controls="categorySidebar" aria-expanded="false">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="category-backdrop" id="categoryBackdrop" aria-hidden="true"></div>
-            <!-- Tools Section -->
-
-            <section class="tools-layout">
-                <aside class="category-sidebar glass-card" id="categorySidebar" aria-label="工具分类">
-                    <h2 class="category-title"><i class="fas fa-bars"></i><span> 工具分类</span></h2>
-                    <div class="category-list" id="categoryList">
-                        <button class="category-btn active" data-category="all" type="button" aria-label="全部应用"><i class="fas fa-layer-group"></i><span>全部应用</span></button>
-                        <button class="category-btn" data-category="manage" type="button" aria-label="管理软件对抗"><i class="fas fa-shield-virus"></i><span>管理软件对抗</span></button>
-                        <button class="category-btn" data-category="webapp" type="button" aria-label="网站与应用"><i class="fas fa-paper-plane"></i><span>网站与应用</span></button>
-                    </div>
-                </aside>
-
-                <div class="tools-grid" id="toolsGrid">
-                <!-- Card Slot -->
-                <div class="tool-card glass-card" data-category="manage">
-                    <div class="tool-icon">
-                        <img src="assets/MythwareTool/MythwareToolAppicon.jpeg" alt="Mythware Tool Icon">
-                    </div>
-                    <h3 class="tool-title">MythwareTool</h3>
-                    <p class="tool-description">
-                        极域工具包，支持多种控制极域以及学生机房管理助手的工具。StudentMain、Mythware、Jiyu
-                    </p>
-                    <div class="nametag">
-                        <i class="fas fa-user"></i>
-                        <a href="https://github.com/BengbuGuards" target="_blank">BengbuGuards</a>
-                    </div>
-                    <div class="nametag">
-                        <i class="fas fa-link"></i>
-                        <a href="https://github.com/BengbuGuards/MythwareToolkit" target="_blank">GitHub链接</a>
-                    </div>
-                    <div class="nametag">
-                        <i class="fa-solid fa-code-branch"></i>
-                        <a>v1.2.4</a>
-                    </div>
-                    <div class="tool-tags">
-                        <span class="tag">获取极域密码</span>
-                        <span class="tag">防止广播窗口强制全屏</span>
-                        <span class="tag">强制关闭极域</span>
-                        <span class="tag">解除各种限制</span>
-                    </div>
-                    <div class="button-hover">
-                        <button class="button" data-url="/assets/MythwareTool/MythwareToolkit.v1.2.4.x86.exe">下载 .exe 文件</button>
-                    </div>
-                </div>
-
-                <div class="tool-card glass-card" data-category="manage">
-                    <div class="tool-icon">
-                        <img src="assets/Jiyu-Trainer/Jiyu-Trainer.png" alt="Jiyu Trainer Icon">
-                    </div>
-                    <h3 class="tool-title">Jiyu Trainer</h3>
-                    <div class="warning-box">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        该工具已停止维护，上次更新：2021 年
-                    </div>
-                    <p class="tool-description">
-                        本软件研发目的就是为了对抗极域电子教室，如果您的学校机房使用极域电子教室来控制学生电脑的话，本软件很可能会帮到你。
-                    </p>
-                    <div class="nametag">
-                        <i class="fas fa-user"></i>
-                        <a href="https://github.com/imengyu" target="_blank">imengyu</a>
-                    </div>
-                    <div class="nametag">
-                        <i class="fa-solid fa-link"></i>
-                        <a href="https://github.com/imengyu/JiYuTrainer" target="_blank">GitHub链接</a>
-                    </div>
-                    <div class="nametag">
-                        <i class="fa-solid fa-code-branch"></i>
-                        <a>v2021.4</a>
-                    </div>
-                    <div class="tool-tags">
-                        <span class="tag">对其他电脑发送指令或信息</span>
-                        <span class="tag">防止广播全屏</span>
-                        <span class="tag">强制关闭极域</span>
-                        <span class="tag">破解密码</span>
-                        <span class="tag">反监视 防控制</span>
-                    </div>
-                    <div class="button-hover">
-                        <button class="button" data-url="/assets/Jiyu-Trainer/JiYuTrainer.exe">下载 .exe 文件</button>
-                    </div>
-                </div>
-
-                <div class="tool-card glass-card" data-category="webapp">
-                    <div class="tool-icon">
-                        <img src="assets/Airportal.cn/airportal-icon.png" alt="Airportal Icon">
-                    </div>
-                    <h3 class="tool-title">Airportal 空投快传</h3>
-                    <p class="tool-description">
-                        空投快传是一个干净、不限速的文件传输分享工具。您可以使用它在任意设备、任意系统之间通过网络传输文件。基于简洁易用的设计，空投快传让传输文件成为高效丝滑的体验。
-                    </p>
-                    <div class="nametag">
-                        <i class="fa-regular fa-building"></i>
-                        <a href="https://www.retiehe.com/" target="_blank">福州市热铁盒软件有限公司</a>
-                    </div>
-                    <div class="tool-tags">
-                        <span class="tag">传输文件</span>
-                    </div>
-                    <div class="button-hover">
-                        <button class="button" data-url="https://www.airportal.cn/">打开网页</button>
-                    </div>
-                </div>
-
-                <div class="tool-card glass-card" data-category="webapp">
-                    <div class="tool-icon">
-                        <img src="assets/GeekUninstaller/GeekUninstaller.png" alt="Geek Uninstaller Icon">
-                    </div>
-                    <h3 class="tool-title">Geek Uninstaller</h3>
-                    <p class="tool-description">
-                        Geek Uninstaller 是一个轻量级的卸载工具，能够彻底删除软件及其残留文件，可删除 360 等影响使用的软件。
-                    </p>
-                    <div class="nametag">
-                        <i class="fa-regular fa-building"></i>
-                        <a href="https://geekuninstaller.com/" target="_blank">Geek Uninstaller</a>
-                    </div>
-                    <div class="tool-tags">
-                        <span class="tag">卸载工具</span>
-                        <span class="tag">清理残留</span>
-                    </div>
-                    <div class="button-hover">
-                        <button class="button" data-url="assets/GeekUninstaller/GeekUninstaller-1.5.3.170.exe">下载 .exe 文件</button>
-                    </div>
-                </div>
-
-                <div class="tool-card glass-card" data-category="webapp">
-                    <div class="tool-icon">
-                        <img src="assets/Everything/Everything.webp" alt="Everything Icon">
-                    </div>
-                    <h3 class="tool-title">Everything</h3>
-                    <p class="tool-description">
-                        Windows 上最强大的文件搜索工具。只需输入文件名，即可在一瞬间找到文件。
-                    </p>
-                    <div class="nametag">
-                        <i class="fa-regular fa-building"></i>
-                        <a href="https://www.voidtools.com/" target="_blank">Voidtools</a>
-                    </div>
-                    <div class="tool-tags">
-                        <span class="tag">文件搜索</span>
-                        <span class="tag">高效查找</span>
-                    </div>
-                    <div class="button-hover">
-                        <button class="button" data-url="assets/Everything/Everything-1.4.1.1032.x64.zip">下载 .zip 文件</button>
-                    </div>
-                </div>
-
-                <div class="tool-card glass-card" data-category="manage">
-                    <div class="tool-icon">
-                        <img src="assets/OsEasy_Cloud_ToolBox/kndxhz.jpeg" alt="kndxhz image">
-                    </div>
-                    <h3 class="tool-title">云噢易工具箱</h3>
-                    <p class="tool-description">
-                        OsEasy_Cloud_ToolBox，噢易云机房解控软件
-                    </p>
-                    <div class="nametag">
-                        <i class="fas fa-user"></i>
-                        <a href="https://github.com/kndxhz" target="_blank">kndxhz</a>
-                    </div>
-                    <div class="nametag">
-                        <i class="fa-solid fa-link"></i>
-                        <a href="https://github.com/kndxhz/OsEasy_Cloud_ToolBox" target="_blank">GitHub链接</a>
-                    </div>
-                    <div class="nametag">
-                        <i class="fa-solid fa-code-branch"></i>
-                        <a>v2.1.3.1</a>
-                    </div>
-                    <div class="tool-tags">
-                        <span class="tag">解除监控</span>
-                        <span class="tag">网络限制</span>
-                    </div>
-                    <div class="button-hover">
-                        <button class="button" data-url="assets/OsEasy_Cloud_ToolBox/OsEasy_Cloud_ToolBox.exe">下载 .exe 文件</button>
-                    </div>
-                </div>
-
-
-                <!-- Card Slot End-->
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <p>© 2026-至今 LumiDoc | 机房工具箱为 LumiDoc 的一部分</p>
-            <div class="tool-count">可用工具数: <span id="toolCount"></span></div>
-            <div id="versionInfo"></div>
-            <div class="footer-links">
-                <a href="https://space.bilibili.com/234052228">Bilibili 频道页面</a>
-                <a href="https://doc.lumicornx.xyz/">LumiDoc</a>
-                <a href="https://github.com/lumicorn/SchoolComputerLab-WebToolBox" target="_blank">GitHub 链接</a>
-                <a href="https://github.com/LumiCorn/SchoolComputerLab-WebToolBox/pulls" target="_blank">投稿工具</a>
-            </div>
-            <div class="footer-explanation">
-                <p>所有工具皆通过网络收集，LumiDoc 不接受任何广告位。如您发现任何问题或有建议，请随时联系我们。</p>
-        </footer>
     </div>
     <script src="script.js"></script>
 </body>
